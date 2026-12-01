@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Drive Mini</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="/">Drive <span>Mini</span></a>
+    <form id="search-form" class="search-form">
+      <input id="search-input" type="search" placeholder="Cari di folder ini…" autocomplete="off">
+    </form>
+    <div class="user-menu"><span id="username"></span><button id="logout-btn" class="button-link">Keluar</button></div>
+  </header>
+  <main class="layout">
+    <aside class="sidebar">
+      <button id="upload-btn" class="primary full">＋ Upload File</button>
+      <button id="upload-folder-btn" class="secondary full">↥ Upload Folder</button>
+      <button id="folder-btn" class="secondary full">＋ Folder Baru</button>
+      <button id="home-btn" class="nav-button">▣ File Saya</button>
+      <section class="quota-box">
+        <div class="quota-label"><span>Penyimpanan</span><span id="quota-text">…</span></div>
+        <div class="progress-track"><div id="quota-bar" class="progress-fill"></div></div>
+      </section>
+    </aside>
+    <section class="content">
+      <div id="drop-zone" class="drop-zone">
+        <div class="content-header">
+          <div><nav id="breadcrumbs" class="breadcrumbs" aria-label="Lokasi folder"></nav><h1 id="page-title">File Saya</h1></div>
+          <div class="mobile-upload-actions"><button id="mobile-upload" class="primary mobile-only">File</button><button id="mobile-upload-folder" class="secondary mobile-only">Folder</button></div>
+        </div>
+        <p id="status" class="message" aria-live="polite"></p>
+        <div id="upload-progress" class="upload-progress hidden"><div class="progress-track"><div id="upload-bar" class="progress-fill"></div></div><span id="upload-label">Mengunggah…</span></div>
+        <div id="file-list" class="file-list" aria-live="polite"></div>
+        <div id="empty-state" class="empty-state hidden"><div>☁</div><h2>Folder ini masih kosong</h2><p>Seret file ke area ini atau klik Upload File.</p></div>
+      </div>
+    </section>
+  </main>
+  <input id="file-input" type="file" multiple hidden>
+  <!-- webkitdirectory meminta browser memilih satu folder beserta isi/subfoldernya. -->
+  <input id="folder-input" type="file" webkitdirectory directory multiple hidden>
+  <!-- Modal aplikasi: menggantikan prompt/confirm bawaan browser. -->
+  <dialog id="action-dialog" class="action-dialog" aria-labelledby="action-title">
+    <form id="action-form" class="action-form" novalidate>
+      <h2 id="action-title">Ubah nama</h2>
+      <p id="action-description" class="action-description hidden"></p>
+      <p id="action-input-label" class="action-input-label hidden"></p>
+      <label id="rename-field" class="rename-field" for="action-name">Nama</label>
+      <input id="action-name" class="action-name" type="text" maxlength="255" autocomplete="off">
+      <p id="action-error" class="modal-error" aria-live="polite"></p>
+      <div class="modal-actions">
+        <button id="action-cancel" class="modal-cancel" type="button">Batal</button>
+        <button id="action-submit" class="modal-submit" type="submit">Simpan</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="preview-dialog" class="preview-dialog">
+    <div class="dialog-head"><strong id="preview-title"></strong><button id="close-preview" class="icon-button" aria-label="Tutup">×</button></div>
+    <div id="preview-body" class="preview-body"></div>
+  </dialog>
+  <script src="/js/app.js"></script>
+</body>
+</html>

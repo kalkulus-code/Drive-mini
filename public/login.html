@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Masuk — Drive Mini</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="auth-page">
+  <main class="auth-card">
+    <div class="brand-mark">D</div>
+    <h1>Drive Mini</h1>
+    <p class="muted">Penyimpanan file pribadi yang sederhana.</p>
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-panel="login-panel">Masuk</button>
+      <button class="tab" data-panel="register-panel">Daftar</button>
+    </div>
+    <p id="auth-message" class="message" aria-live="polite"></p>
+    <form id="login-panel" class="auth-form" novalidate>
+      <label>Username<input name="username" autocomplete="username" required></label>
+      <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+      <button class="primary full" type="submit">Masuk</button>
+    </form>
+    <form id="register-panel" class="auth-form hidden" novalidate>
+      <label>Username<input name="username" autocomplete="username" required minlength="3" maxlength="30"></label>
+      <small>3–30 karakter: huruf, angka, titik, strip, atau garis bawah.</small>
+      <label>Password<input name="password" type="password" autocomplete="new-password" required minlength="6"></label>
+      <button class="primary full" type="submit">Buat Akun</button>
+    </form>
+  </main>
+  <script src="/js/auth.js"></script>
+</body>
+</html>
